@@ -84,3 +84,7 @@ The ACE exercise library is a reference for exercise technique. The numerical ta
 Camera views: side and oblique views are best for sagittal joint-angle checks, while frontal footage can support squat recognition through hip-height change. Hip-height repetitions are labeled separately and do not produce a form score, because the projected knee angles can be misleading. A moving or tilted camera can still invalidate these estimates. Record one full movement with a stable, level camera.
 
 MediaPipe backend documentation: [Pose Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker). The repository includes a Windows CI workflow for dependency installation, model setup, and image/video smoke testing. The workflow must run on GitHub to verify Windows execution; actual form accuracy still needs labeled video validation.
+
+## Contributing
+
+Pull requests are warmly welcome! Contributions of any size are appreciated, including bug fixes, new exercises, improved pose recognition, form analysis, documentation, and platform support.
