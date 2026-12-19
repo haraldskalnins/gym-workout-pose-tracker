@@ -3,13 +3,15 @@ import AVFoundation
 import Vision
 import CoreMedia
 import ImageIO
+import CoreML
 
-if CommandLine.arguments.count != 3 {
-    fputs("Usage: pose VIDEO SAMPLE_FPS\n", stderr)
+if CommandLine.arguments.count != 3 && CommandLine.arguments.count != 4 {
+    fputs("Usage: pose VIDEO SAMPLE_FPS [2d]\n", stderr)
     exit(2)
 }
 let videoURL = URL(fileURLWithPath: CommandLine.arguments[1])
 let fps = Double(CommandLine.arguments[2]) ?? 0
+let use3D = CommandLine.arguments.last != "2d"
 guard CommandLine.arguments[2] == "image" || fps > 0 else {
     fputs("Sample rate must be positive.\n", stderr)
     exit(2)
@@ -17,7 +19,11 @@ guard CommandLine.arguments[2] == "image" || fps > 0 else {
 if CommandLine.arguments[2] == "image" {
     do {
         guard let source = CGImageSourceCreateWithURL(videoURL as CFURL, nil),
-              let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
+              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: 1600
+              ] as CFDictionary) else {
             throw NSError(domain: "Pose image", code: 1)
         }
         try emitPose(VNImageRequestHandler(cgImage: image, orientation: .up),
@@ -35,22 +41,30 @@ do {
         exit(1)
     }
     let reader = try AVAssetReader(asset: asset)
+    let duration = try await asset.load(.duration).seconds
+    if duration.isFinite && duration > 0 {
+        try emitJSON(["duration": duration])
+    }
     let output = AVAssetReaderTrackOutput(track: track, outputSettings: [
-        kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
+        kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange
     ])
     guard reader.canAdd(output) else { throw NSError(domain: "Pose", code: 1) }
     let transform = try await track.load(.preferredTransform)
     let orientation: CGImagePropertyOrientation
     if transform.a == 0 && transform.b == 1 && transform.c == -1 && transform.d == 0 { orientation = .right }
     else if transform.a == 0 && transform.b == -1 && transform.c == 1 && transform.d == 0 { orientation = .left }
+    else if transform.a == 0 && transform.b == 1 && transform.c == 1 && transform.d == 0 { orientation = .leftMirrored }
+    else if transform.a == 0 && transform.b == -1 && transform.c == -1 && transform.d == 0 { orientation = .rightMirrored }
     else if transform.a == -1 && transform.d == -1 { orientation = .down }
+    else if transform.a == -1 && transform.d == 1 { orientation = .upMirrored }
+    else if transform.a == 1 && transform.d == -1 { orientation = .downMirrored }
     else { orientation = .up }
     var nextTime = 0.0
     func process(_ sample: CMSampleBuffer) throws {
         let time = CMSampleBufferGetPresentationTimeStamp(sample).seconds
         guard time.isFinite, time >= nextTime, let buffer = CMSampleBufferGetImageBuffer(sample) else { return }
         nextTime = time + 1.0 / fps
-        let rotated = orientation == .left || orientation == .right
+        let rotated = orientation == .left || orientation == .right || orientation == .leftMirrored || orientation == .rightMirrored
         let width = Double(rotated ? CVPixelBufferGetHeight(buffer) : CVPixelBufferGetWidth(buffer))
         let height = Double(rotated ? CVPixelBufferGetWidth(buffer) : CVPixelBufferGetHeight(buffer))
         try emitPose(VNImageRequestHandler(cvPixelBuffer: buffer, orientation: orientation),
@@ -82,9 +96,37 @@ func readLegacy(_ reader: AVAssetReader, _ output: AVAssetReaderTrackOutput,
     }
 }
 
+func emitJSON(_ value: [String: Any]) throws {
+    let data = try JSONSerialization.data(withJSONObject: value)
+    FileHandle.standardOutput.write(data + Data([10]))
+}
+
+func performPose(_ handler: VNImageRequestHandler, _ request: VNRequest) throws -> String {
+    if #available(macOS 14.0, *) {
+        if let devices = try? request.supportedComputeStageDevices[.main] {
+            for device in devices {
+                if case .neuralEngine = device {
+                    request.setComputeDevice(device, for: .main)
+                    do { try handler.perform([request]); return "Apple Neural Engine" }
+                    catch { request.setComputeDevice(nil, for: .main) }
+                }
+            }
+            for device in devices {
+                if case .gpu = device {
+                    request.setComputeDevice(device, for: .main)
+                    do { try handler.perform([request]); return "Apple GPU (Metal)" }
+                    catch { request.setComputeDevice(nil, for: .main) }
+                }
+            }
+        }
+    }
+    try handler.perform([request])
+    return "Apple Vision (automatic)"
+}
+
 func emitPose(_ handler: VNImageRequestHandler, _ width: Double, _ height: Double, _ time: Double) throws {
     let request = VNDetectHumanBodyPoseRequest()
-    try handler.perform([request])
+    var backends = [try performPose(handler, request)]
     let scale = max(width, height)
     var joints: [String: [Double]] = [:]
     if let observation = request.results?.first {
@@ -105,9 +147,10 @@ func emitPose(_ handler: VNImageRequestHandler, _ width: Double, _ height: Doubl
         }
     }
     var joints3d: [String: [Double]] = [:]
-    if #available(macOS 14.0, *) {
+    if #available(macOS 14.0, *), use3D {
         let request3d = VNDetectHumanBodyPose3DRequest()
-        if (try? handler.perform([request3d])) != nil, let observation = request3d.results?.first {
+        if let backend = try? performPose(handler, request3d), let observation = request3d.results?.first {
+            if !backends.contains(backend) { backends.append(backend) }
             let names: [(String, VNHumanBodyPose3DObservation.JointName)] = [
                 ("leftShoulder", .leftShoulder), ("rightShoulder", .rightShoulder),
                 ("leftElbow", .leftElbow), ("rightElbow", .rightElbow),
@@ -126,6 +169,5 @@ func emitPose(_ handler: VNImageRequestHandler, _ width: Double, _ height: Doubl
             }
         }
     }
-    let data = try JSONSerialization.data(withJSONObject: ["time": time, "joints": joints, "joints3d": joints3d], options: [.sortedKeys])
-    print(String(decoding: data, as: UTF8.self))
+    try emitJSON(["time": time, "joints": joints, "joints3d": joints3d, "backend": backends.joined(separator: " + ")])
 }

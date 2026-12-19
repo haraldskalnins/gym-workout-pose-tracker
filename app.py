@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Local browser interface for the gym analyzer."""
 import argparse
+import base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import secrets
+import sqlite3
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import time
 from urllib.parse import parse_qs, urlsplit
@@ -13,9 +16,21 @@ import webbrowser
 
 import gym
 import classifier
+import session_store
 
 WEB = Path(__file__).resolve().parent / 'web'
 MAX_UPLOAD = 250 * 1024 * 1024
+IMAGE_SUFFIXES = ('.heic', '.heif', '.jpg', '.jpeg', '.png', '.webp', '.avif',
+                  '.gif', '.tif', '.tiff', '.bmp', '.dng')
+
+
+def with_pose_track(result, frames, fps):
+    if 'error' not in result:
+        result['pose_track'] = [[frame.get('time', i / fps), frame['joints']]
+                                for i, frame in enumerate(frames)]
+        result['sample_fps'] = fps
+        result['backend'] = ' / '.join(sorted({frame['backend'] for frame in frames if frame.get('backend')}))
+    return result
 
 
 def pose_report(frames, fps):
@@ -164,6 +179,7 @@ def report(frames, selection, fps, examples=None):
 class Handler(BaseHTTPRequestHandler):
     # Keep only the latest clip's pose measurements in memory.
     cached_pose = None
+    analysis_progress = {}
 
     def send_data(self, data, content_type, status=200):
         self.send_response(status)
@@ -178,11 +194,24 @@ class Handler(BaseHTTPRequestHandler):
         self.send_data(json.dumps(data).encode(), 'application/json', status)
 
     def do_GET(self):
-        path = urlsplit(self.path).path
+        url = urlsplit(self.path)
+        path = url.path
+        params = parse_qs(url.query)
         if path == '/api/exercises':
             self.json(gym.EXERCISES)
         elif path == '/api/training':
             self.json({'examples': len(classifier.load_examples())})
+        elif path == '/api/progress':
+            self.json(Handler.analysis_progress.get(params.get('job', [''])[0], {}))
+        elif path == '/api/storage':
+            try:
+                if 'id' in params:
+                    result = session_store.load_report(params['id'][0])
+                    self.json(result if result else {'error': 'Saved report unavailable.'}, 200 if result else 404)
+                else:
+                    self.json(session_store.list_records(params.get('kind', ['history'])[0]))
+            except (ValueError, sqlite3.Error) as error:
+                self.json({'error': str(error)}, 400)
         elif path == '/':
             self.send_data((WEB / 'index.html').read_bytes(), 'text/html; charset=utf-8')
         else:
@@ -190,11 +219,35 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         url = urlsplit(self.path)
-        if url.path not in ('/api/analyze', '/api/report', '/api/train', '/api/live'):
+        if url.path not in ('/api/analyze', '/api/report', '/api/train', '/api/live', '/api/storage'):
             self.send_error(404)
             return
         if self.headers.get('X-Gym-Local') != '1':
             self.json({'error': 'Invalid request.'}, 403)
+            return
+        if url.path == '/api/storage':
+            try:
+                size = int(self.headers.get('Content-Length', '0'))
+                if not 0 < size <= MAX_UPLOAD:
+                    raise ValueError('Invalid storage request size.')
+                data = json.loads(self.rfile.read(size))
+                if not isinstance(data, dict):
+                    raise ValueError('Invalid storage request.')
+                action = data.get('action')
+                if action == 'import':
+                    session_store.import_legacy(data.get('history', []), data.get('workout', []))
+                    self.json({'saved': True})
+                elif action == 'save':
+                    record_id = session_store.save(data.get('kind'), data.get('record'),
+                                                   data.get('report'), data.get('id'))
+                    self.json({'id': record_id})
+                elif action == 'clear_history':
+                    session_store.clear_history()
+                    self.json({'saved': True})
+                else:
+                    raise ValueError('Unknown storage action.')
+            except (ValueError, sqlite3.Error) as error:
+                self.json({'error': str(error)}, 400)
             return
         params = parse_qs(url.query)
         selection = params.get('exercise', ['auto'])[0]
@@ -216,7 +269,7 @@ class Handler(BaseHTTPRequestHandler):
                     except (ValueError, OSError) as error:
                         self.json({'error': str(error)}, 400)
             else:
-                self.json(dict(report(frames, selection, fps), token=token))
+                self.json(dict(with_pose_track(report(frames, selection, fps), frames, fps), token=token))
             return
         try:
             size = int(self.headers.get('Content-Length', '0'))
@@ -251,7 +304,7 @@ class Handler(BaseHTTPRequestHandler):
                 frames = frames[-600:]
                 effective_fps = (len(frames) - 1) / max(0.001, frames[-1]['time'] - frames[0]['time']) if len(frames) > 1 else fps
                 Handler.cached_pose = (token, frames, effective_fps)
-                result = report(frames, selection, effective_fps)
+                result = with_pose_track(report(frames, selection, effective_fps), frames, effective_fps)
                 if 'error' not in result:
                     result['preview'] = frame['joints']
                     result['preview3d'] = frame.get('joints3d', {})
@@ -267,9 +320,23 @@ class Handler(BaseHTTPRequestHandler):
                 self.json({'error': f'Camera analysis failed: {error}'}, 500)
             return
         suffix = params.get('suffix', ['.mov'])[0].lower()
-        if suffix not in ('.mov', '.mp4', '.m4v', '.avi', '.mkv'):
+        if suffix not in ('.mov', '.mp4', '.m4v', '.avi', '.mkv', '.3gp', '.3g2', '.webm', *IMAGE_SUFFIXES):
             suffix = '.mov'
+        job = params.get('job', [''])[0]
+        if len(job) > 80:
+            self.json({'error': 'Invalid analysis job.'}, 400)
+            return
+
+        def update_progress(stage, **details):
+            if job:
+                Handler.analysis_progress[job] = {'stage': stage, **details}
+
+        def sample_progress(seconds, duration, count):
+            update_progress('Analyzing poses', processed=seconds, duration=duration, samples=count,
+                            fraction=min(0.99, seconds / duration) if duration else None)
+
         try:
+            update_progress('Receiving file', fraction=0)
             with tempfile.TemporaryDirectory(prefix='gym-upload-') as tmp:
                 video = Path(tmp) / ('clip' + suffix)
                 with video.open('wb') as output:
@@ -280,12 +347,45 @@ class Handler(BaseHTTPRequestHandler):
                             raise ValueError('Upload interrupted.')
                         output.write(block)
                         remaining -= len(block)
-                frames = gym.extract_frames(video, fps)
+                        update_progress('Receiving file', fraction=1 - remaining / size)
+                update_progress('Preparing media', fraction=None)
+                if suffix in IMAGE_SUFFIXES:
+                    image = Path(tmp) / 'photo.jpg'
+                    if sys.platform == 'darwin':
+                        subprocess.run(['sips', '-s', 'format', 'jpeg', '-Z', '1600',
+                                        str(video), '--out', str(image)], check=True, capture_output=True)
+                    else:
+                        if suffix == '.dng':
+                            raise ValueError('RAW DNG photo support requires macOS. Export the photo as JPEG on this device.')
+                        from PIL import Image, ImageOps
+                        from pillow_heif import register_heif_opener
+                        register_heif_opener()
+                        with Image.open(video) as photo:
+                            photo = ImageOps.exif_transpose(photo)
+                            photo.thumbnail((1600, 1600))
+                            photo.convert('RGB').save(image, 'JPEG')
+                    update_progress('Analyzing photo', fraction=None)
+                    frame = gym.extract_image(image)
+                    result = with_pose_track(pose_report(gym.measurement_frames([frame]), fps), [frame], fps)
+                    if 'error' not in result:
+                        result.update(photo=base64.b64encode(image.read_bytes()).decode('ascii'),
+                                      still_image=True,
+                                      feedback=['Observed body pose from a still image.'],
+                                      guidance=['Use a video to measure repetitions, hold time and movement form.'])
+                    Handler.cached_pose = None
+                    self.json(result)
+                    return
+                update_progress('Preparing pose engine', fraction=None)
+                frames = gym.extract_frames(video, fps, use_3d=params.get('depth', ['3d'])[0] != '2d',
+                                            progress=sample_progress if job else None)
                 token = secrets.token_urlsafe(24)
                 Handler.cached_pose = (token, frames, fps)
-                self.json(dict(report(frames, selection, fps), token=token))
+                update_progress('Building report', fraction=None)
+                self.json(dict(with_pose_track(report(frames, selection, fps), frames, fps), token=token))
         except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
-            self.json({'error': f'Video analysis failed: {error}'}, 500)
+            self.json({'error': f'Media analysis failed: {error}'}, 500)
+        finally:
+            Handler.analysis_progress.pop(job, None)
 
 
 def main():

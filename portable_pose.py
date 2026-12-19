@@ -6,6 +6,7 @@ same recognition, repetition and form analysis runs on each platform.
 import argparse
 import hashlib
 import math
+import sys
 from pathlib import Path
 import tempfile
 from urllib.request import urlretrieve
@@ -79,31 +80,46 @@ def convert_result(result, width, height, time):
     return {'time': time, 'joints': joints, 'joints3d': joints3d}
 
 
-def landmarker(mp, mode):
+def landmarker(mp, mode, gpu=False):
+    delegate = mp.tasks.BaseOptions.Delegate.GPU if gpu else mp.tasks.BaseOptions.Delegate.CPU
     options = mp.tasks.vision.PoseLandmarkerOptions(
-        base_options=mp.tasks.BaseOptions(model_asset_path=str(MODEL)),
+        base_options=mp.tasks.BaseOptions(model_asset_path=str(MODEL), delegate=delegate),
         running_mode=mode, num_poses=1)
     return mp.tasks.vision.PoseLandmarker.create_from_options(options)
 
 
-def extract_frames(video, fps):
+def extract_frames(video, fps, progress=None):
+    if sys.platform in ('linux', 'win32'):
+        try:
+            return _extract_frames(video, fps, progress, gpu=True)
+        except (RuntimeError, ValueError, OSError):
+            pass
+    return _extract_frames(video, fps, progress, gpu=False)
+
+
+def _extract_frames(video, fps, progress, gpu):
     cv2, mp = dependencies()
-    capture = cv2.VideoCapture(str(video))
+    capture = cv2.VideoCapture(str(video), cv2.CAP_ANY,
+                               [cv2.CAP_PROP_HW_ACCELERATION, cv2.VIDEO_ACCELERATION_ANY])
+    if not capture.isOpened():
+        capture.release()
+        capture = cv2.VideoCapture(str(video))
     if not capture.isOpened():
         capture.release()
         raise OSError('Unable to open video. Try an MP4 encoded with H.264.')
     try:
         rate = capture.get(cv2.CAP_PROP_FPS)
         rate = rate if math.isfinite(rate) and rate > 0 else 30
+        duration = capture.get(cv2.CAP_PROP_FRAME_COUNT) / rate
+        duration = duration if math.isfinite(duration) and duration > 0 else None
         frames = []
         next_time = 0
         last_time = -1
         last_ms = -1
         index = 0
-        with landmarker(mp, mp.tasks.vision.RunningMode.VIDEO) as detector:
+        with landmarker(mp, mp.tasks.vision.RunningMode.VIDEO, gpu) as detector:
             while True:
-                ok, image = capture.read()
-                if not ok:
+                if not capture.grab():
                     break
                 time = capture.get(cv2.CAP_PROP_POS_MSEC) / 1000
                 if not math.isfinite(time) or time < 0 or time <= last_time:
@@ -112,13 +128,20 @@ def extract_frames(video, fps):
                 index += 1
                 if time + 1e-6 < next_time:
                     continue
+                ok, image = capture.retrieve()
+                if not ok:
+                    break
                 while next_time <= time + 1e-6:
                     next_time += 1 / fps
                 last_ms = max(last_ms + 1, round(time * 1000))
                 rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
                 mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
                 result = detector.detect_for_video(mp_image, last_ms)
-                frames.append(convert_result(result, image.shape[1], image.shape[0], time))
+                frame = convert_result(result, image.shape[1], image.shape[0], time)
+                frame['backend'] = 'MediaPipe GPU' if gpu else 'MediaPipe CPU'
+                frames.append(frame)
+                if progress:
+                    progress(time, duration, len(frames))
         if not frames:
             raise OSError('No video frames could be decoded.')
         return frames
@@ -127,10 +150,21 @@ def extract_frames(video, fps):
 
 
 def extract_image(image_path):
+    if sys.platform in ('linux', 'win32'):
+        try:
+            return _extract_image(image_path, gpu=True)
+        except (RuntimeError, ValueError, OSError):
+            pass
+    return _extract_image(image_path, gpu=False)
+
+
+def _extract_image(image_path, gpu):
     _, mp = dependencies()
     image = mp.Image.create_from_file(str(image_path))
-    with landmarker(mp, mp.tasks.vision.RunningMode.IMAGE) as detector:
-        return convert_result(detector.detect(image), image.width, image.height, 0)
+    with landmarker(mp, mp.tasks.vision.RunningMode.IMAGE, gpu) as detector:
+        frame = convert_result(detector.detect(image), image.width, image.height, 0)
+        frame['backend'] = 'MediaPipe GPU' if gpu else 'MediaPipe CPU'
+        return frame
 
 
 if __name__ == '__main__':

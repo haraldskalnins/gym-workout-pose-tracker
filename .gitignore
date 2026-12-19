@@ -8,6 +8,8 @@ venv/
 
 # Local training data and workout artifacts
 .gym-training.json
+.gym-cache/
+.gym-sessions.sqlite3*
 skeleton.svg
 dataset/
 *.mov

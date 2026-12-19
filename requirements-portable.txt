@@ -1,2 +1,5 @@
+-r requirements.txt
 mediapipe==0.10.32
 opencv-contrib-python>=4.8,<5
+pillow-heif>=0.18,<2
+Pillow>=11.3

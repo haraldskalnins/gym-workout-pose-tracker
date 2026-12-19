@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Analyze exercise video using local pose estimation."""
 import argparse
+import hashlib
 import math
+import os
 from statistics import median
 from pathlib import Path
 import subprocess
@@ -9,9 +11,10 @@ import sys
 import tempfile
 import threading
 import json
+import yaml
 
 ROOT = Path(__file__).resolve().parent
-EXERCISES = json.loads((ROOT / "exercises.yaml").read_text())
+EXERCISES = yaml.safe_load((ROOT / "exercises.yaml").read_text(encoding='utf-8'))
 BONES = [("nose", "neck"), ("neck", "root"),
          ("neck", "leftShoulder"), ("leftShoulder", "leftElbow"), ("leftElbow", "leftWrist"),
          ("neck", "rightShoulder"), ("rightShoulder", "rightElbow"), ("rightElbow", "rightWrist"),
@@ -417,35 +420,53 @@ def observed_hold(frames, rule, fps):
     return sum(matches) / fps
 
 
-_bridge_dir = None
 _bridge_lock = threading.Lock()
 
 
 def pose_executable():
-    global _bridge_dir
     with _bridge_lock:
-        if _bridge_dir is None:
-            tmp = tempfile.TemporaryDirectory(prefix='gym-pose-')
-            try:
-                subprocess.run(['swiftc', '-module-cache-path', str(Path(tmp.name) / 'cache'),
-                                str(ROOT / 'src/pose.swift'), '-o', str(Path(tmp.name) / 'pose')],
+        source = ROOT / 'src/pose.swift'
+        system = os.uname()
+        key = hashlib.sha256(source.read_bytes() + f'{system.release}:{system.machine}:optimized'.encode()).hexdigest()
+        cache = ROOT / '.gym-cache'
+        cache.mkdir(exist_ok=True)
+        executable = cache / f'pose-{key}'
+        if not executable.is_file():
+            with tempfile.TemporaryDirectory(dir=cache) as tmp:
+                binary = Path(tmp) / 'pose'
+                subprocess.run(['swiftc', '-O', '-module-cache-path', str(cache / 'modules'),
+                                str(source), '-o', str(binary)],
                                check=True)
-            except Exception:
-                tmp.cleanup()
-                raise
-            _bridge_dir = tmp
-        return Path(_bridge_dir.name) / 'pose'
+                binary.replace(executable)
+        return executable
 
 
-def extract_frames(video, fps):
+def extract_frames(video, fps, use_3d=True, progress=None):
     if sys.platform != 'darwin':
         import portable_pose
-        return portable_pose.extract_frames(video, fps)
+        frames = (portable_pose.extract_frames(video, fps, progress=progress) if progress
+                  else portable_pose.extract_frames(video, fps))
+        if not use_3d:
+            for frame in frames:
+                frame['joints3d'] = {}
+        return frames
     executable = pose_executable()
-    process = subprocess.Popen([str(executable), str(video.resolve()), str(fps)],
+    arguments = [str(executable), str(video.resolve()), str(fps)]
+    if not use_3d:
+        arguments.append('2d')
+    process = subprocess.Popen(arguments,
                                stdout=subprocess.PIPE, text=True)
+    frames = []
+    duration = None
     try:
-        frames = [json.loads(line) for line in process.stdout]
+        for line in process.stdout:
+            frame = json.loads(line)
+            if 'duration' in frame:
+                duration = frame['duration']
+                continue
+            frames.append(frame)
+            if progress:
+                progress(frame['time'], duration, len(frames))
     finally:
         process.stdout.close()
         code = process.wait()

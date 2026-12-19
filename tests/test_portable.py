@@ -39,6 +39,14 @@ class PortablePoseTest(unittest.TestCase):
             video.assert_called_once_with(path, 5)
             image.assert_called_once_with(path)
 
+    def test_windows_2d_mode_uses_only_image_landmarks(self):
+        frames = [{'joints': {'leftKnee': [0, 0, 1]}, 'joints3d': {'leftKnee': [0, 0, 0]}}]
+        with patch.object(gym.sys, 'platform', 'win32'), \
+                patch('portable_pose.extract_frames', return_value=frames):
+            result = gym.extract_frames(Path('clip.mp4'), 3, use_3d=False)
+        self.assertEqual(result[0]['joints'], {'leftKnee': [0, 0, 1]})
+        self.assertEqual(result[0]['joints3d'], {})
+
     @unittest.skipUnless(os.environ.get('GYM_PORTABLE_SMOKE') == '1',
                          'Requires MediaPipe and downloaded model')
     def test_real_image_and_video_backend(self):

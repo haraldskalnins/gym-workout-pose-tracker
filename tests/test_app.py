@@ -1,8 +1,34 @@
+import io
+from pathlib import Path
 import unittest
+from unittest.mock import Mock, patch
 import app
 
 
 class ReportTest(unittest.TestCase):
+    def test_photo_upload_returns_still_pose_without_repetitions(self):
+        handler = object.__new__(app.Handler)
+        handler.path = '/api/analyze?suffix=.heic&exercise=squat'
+        handler.headers = {'X-Gym-Local': '1', 'Content-Length': '4'}
+        handler.rfile = io.BytesIO(b'heic')
+        handler.json = Mock()
+        frame = {'joints': {'leftHip': [0, 2], 'leftKnee': [0, 1], 'leftAnkle': [0, 0]}}
+
+        def convert(command, **kwargs):
+            Path(command[-1]).write_bytes(b'jpeg')
+
+        with patch.object(app.sys, 'platform', 'darwin'), \
+                patch('app.subprocess.run', side_effect=convert), \
+                patch('gym.extract_image', return_value=frame):
+            handler.do_POST()
+        result = handler.json.call_args.args[0]
+        self.assertTrue(result['still_image'])
+        self.assertEqual(result['photo'], 'anBlZw==')
+        self.assertEqual(result['mode'], 'pose')
+        self.assertIsNone(result['reps'])
+        self.assertIsNone(result['hold'])
+        self.assertIsNone(result['score'])
+
     def test_pushup_report_has_scores_and_corrective_feedback(self):
         straight = {'leftShoulder': [0, 0], 'leftHip': [1, 0],
                     'leftAnkle': [2, 0], 'leftKnee': [1.5, 0],
