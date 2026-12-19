@@ -1,8 +1,10 @@
 # Gym Studio
 
-Analyze a video of one person exercising on macOS. Apple Vision estimates 2D and, where available, 3D joints locally; Python counts possible repetitions and reports rough joint-angle and form cues. No cloud service, Python package installation, or model training is required. Apple Vision uses a pretrained machine-learning model.
+Analyze a video of one person exercising on macOS or Windows. Apple Vision on macOS and MediaPipe on Windows estimate 2D and 3D joints locally; Python counts possible repetitions and reports experimental form cues. Linux can use the same MediaPipe backend where supported.
 
 ## App
+
+### macOS
 
 Run on macOS with Apple's command-line developer tools installed:
 
@@ -10,17 +12,30 @@ Run on macOS with Apple's command-line developer tools installed:
 python3 app.py
 ```
 
+### Windows (64-bit Intel/AMD)
+
+Install 64-bit Python 3.12 from [python.org](https://www.python.org/downloads/windows/). In PowerShell, open the repository folder and run:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-portable.txt
+.\.venv\Scripts\python.exe portable_pose.py --setup
+.\.venv\Scripts\python.exe app.py
+```
+
+The one-time setup downloads and verifies Google's Pose Landmarker model. After setup, pose inference runs on the PC. The Windows application supports the same video upload, live camera, exercise catalog, form feedback, classifier training and workout logging features. 3D measurements come from MediaPipe world landmarks. Model results differ from Apple Vision, so validate the same exercises on Windows before comparing scores across platforms. The pinned dependencies target Windows x86-64; native Windows ARM is not verified.
+
 The app opens in your browser at http://127.0.0.1:8765. Choose or drop a video, select automatic recognition or search the exercise catalog, and press Analyze video. The report includes estimated repetitions or hold time, joint visibility, a movement trace, a pose preview, measured alignment checks, and suggested adjustments. Click the movement trace to seek in the video. Recent session summaries are stored in the browser, and a report can be exported as JSON.
 
 The form cue agreement score averages the proportion of measured angles within configured alignment targets. A score is shown only when at least one check has sufficient visibility and at least 60% of sampled frames contain a primary joint measurement. It measures the configured cues, and the number of assessed checks is shown alongside it. Many manual variants share movement rules or have only range feedback, and overall form is unverified.
 
-Videos are processed on your Mac in a temporary directory, removed after each analysis. The app binds only to localhost. Press Ctrl-C in the terminal to stop it. Use `--port 8766` if the default port is occupied.
+Videos are processed on your computer in a temporary directory, removed after each analysis. The app binds only to localhost. Press Ctrl-C in the terminal to stop it. Use `--port 8766` if the default port is occupied.
 
 ## Advanced features
 
 - **3D pose:** on macOS 14 and later, Apple Vision estimates 3D joints from each sampled frame. The report uses 3D joint angles when at least 60% of frames have 3D results; otherwise it uses the original 2D measurements. The pose preview can be rotated. A single-camera 3D estimate remains imperfect, especially under occlusion. [Apple Vision documentation](https://developer.apple.com/documentation/vision/identifying-3d-human-body-poses-in-images).
 - **Learned recognition:** confirm or manually select an exercise, then click **Learn from confirmed exercise**. The app stores derived pose features locally in `.gym-training.json`, with no video files. It uses a nearest-neighbor classifier when at least two distinct examples of a label are available and the match is sufficiently close. Learned matches still require confirmation before form scoring. Different views, body types, and exercise variations need separate training examples; no real-video training set is bundled.
-- **Live camera:** click **Start live camera** and allow browser camera access. The app samples camera images periodically and updates the report and skeleton. It is intended for slow movements and holds; actual sampling speed depends on the Mac and is not full-frame-rate video. Stop the camera to review, confirm, or save the set.
+- **Live camera:** click **Start live camera** and allow browser camera access. The app samples camera images periodically and updates the report and skeleton. It is intended for slow movements and holds; actual sampling speed depends on the computer and is not full-frame-rate video. Stop the camera to review, confirm, or save the set.
 - **Repetition breakdown:** completed repetitions include start and end times, range, and available form cues. Click Review to seek to a repetition in a recorded video. Hip-height fallback repetitions include timing without a knee-angle score.
 - **Workout log:** save a confirmed set with weight and notes, use the rest timer, and view exercise-specific progress and volume. The workout log stays in browser local storage and can be exported as JSON.
 
@@ -30,7 +45,7 @@ To train from a collection of labeled clips, create exercise-name folders (for e
 python3 classifier.py dataset
 ```
 
-The training command ingests each clip through the same local Vision bridge. Add multiple independent recordings per exercise, and validate on held-out clips. The model learns pose feature similarity, rather than recognizing equipment or providing a general video understanding model.
+The training command ingests each clip through the selected local pose backend. Add multiple independent recordings per exercise, and validate on held-out clips. The model learns pose feature similarity, rather than recognizing equipment or providing a general video understanding model.
 
 ## Run
 
@@ -40,7 +55,7 @@ Install Apple's command-line developer tools (`xcode-select --install`), then ru
 python3 gym.py /path/to/squat-video.mov
 ```
 
-Open `skeleton.svg` to see the detected pose at the deepest observed knee bend. Use `--fps 3` to analyze fewer frames or `--preview /path/to/pose.svg` to change the preview path. The program compiles its Swift bridge in a temporary directory on each run and collects sampled frames for recognition.
+Open `skeleton.svg` to see the detected pose at the deepest observed knee bend. Use `--fps 3` to analyze fewer frames or `--preview /path/to/pose.svg` to change the preview path. The macOS program compiles its Swift bridge in a temporary directory and collects sampled frames for recognition. On Windows, use the same CLI after installing the portable backend.
 
 ## Recording tips and limits
 
@@ -54,7 +69,7 @@ Use `python3 gym.py --help` to list all 150 exercise selections. Example:
 python3 gym.py /path/to/video.mov --exercise pushup
 ```
 
-`exercises.yaml` contains the joint triplets and angle thresholds. It uses JSON syntax, which is valid YAML; keep JSON syntax when editing it. These rules are experimental, unvalidated range-of-motion estimates, not definitions of good or bad form. They include experimental body alignment checks. Load, pain, and injury risk cannot be assessed. Lunge counting does not distinguish legs. Arm exercises count an extended–bent–extended cycle, which may not match the start and end of every repetition. Perspective and occlusion can distort measured angles. The Swift bridge scales both axes to preserve image proportions. The program cannot determine whether a movement is safe or performed correctly.
+`exercises.yaml` contains the joint triplets and angle thresholds. It uses JSON syntax, which is valid YAML; keep JSON syntax when editing it. These rules are experimental, unvalidated range-of-motion estimates, not definitions of good or bad form. They include experimental body alignment checks. Load, pain, and injury risk cannot be assessed. Lunge counting does not distinguish legs. Arm exercises count an extended–bent–extended cycle, which may not match the start and end of every repetition. Perspective and occlusion can distort measured angles. Both pose backends scale the image axes to preserve image proportions. The program cannot determine whether a movement is safe or performed correctly.
 
 Automatic recognition attempts eight movement categories: squat, lunge, push-up, curl, shoulder press, deadlift, arm raise (labeled lateral raise), and bent-over row. Other catalog entries use manual selection. Equipment, grip, and similar movement variants cannot reliably be distinguished from 2D joints alone. It selects the closest supported movement, even from a partial cycle, and marks weak or competing matches as uncertain. Alternative candidates are shown in the app. Completed cycles with matching pose context outrank lingering poses. Uncertain matches require confirmation before displaying a form score. If no exercise matches but joints are visible, a general pose review shows measured joint ranges and a skeleton preview. Static recognition measures sustained squat, lunge, plank, bridge, curl, push-up and overhead positions. Manual selection includes additional hold variations. Pose rules are configurable in exercises.yaml. Manual squat selection automatically uses squat-hold rules when a steady bent position is detected. The latest extracted pose is cached in memory so changing exercise selection does not require decoding the clip again. Squat recognition can use one visible leg. With frontal footage it can also estimate cycles from hip lowering when projected knee angles are inconclusive. Lunge recognition uses changes in projected ankle spacing relative to the standing stance. Camera direction still affects the measurements. Use manual selection when recognition fails. Film one exercise per clip.
 
@@ -67,3 +82,5 @@ The catalog covers 150 exercise selections across lower body, upper body, core, 
 The ACE exercise library is a reference for exercise technique. The numerical targets are local heuristics, not thresholds established by ACE. For validated exercise recognition and technique scoring, labeled recordings across camera views and exercise variants are still required.
 
 Camera views: side and oblique views are best for sagittal joint-angle checks, while frontal footage can support squat recognition through hip-height change. Hip-height repetitions are labeled separately and do not produce a form score, because the projected knee angles can be misleading. A moving or tilted camera can still invalidate these estimates. Record one full movement with a stable, level camera.
+
+MediaPipe backend documentation: [Pose Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker). The repository includes a Windows CI workflow for dependency installation, model setup, and image/video smoke testing. The workflow must run on GitHub to verify Windows execution; actual form accuracy still needs labeled video validation.

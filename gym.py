@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyze exercise video using Apple's local Vision framework."""
+"""Analyze exercise video using local pose estimation."""
 import argparse
 import math
 from statistics import median
@@ -438,6 +438,9 @@ def pose_executable():
 
 
 def extract_frames(video, fps):
+    if sys.platform != 'darwin':
+        import portable_pose
+        return portable_pose.extract_frames(video, fps)
     executable = pose_executable()
     process = subprocess.Popen([str(executable), str(video.resolve()), str(fps)],
                                stdout=subprocess.PIPE, text=True)
@@ -452,6 +455,9 @@ def extract_frames(video, fps):
 
 
 def extract_image(image_path):
+    if sys.platform != 'darwin':
+        import portable_pose
+        return portable_pose.extract_image(image_path)
     result = subprocess.run([str(pose_executable()), str(image_path), 'image'],
                             capture_output=True, text=True, check=True)
     return json.loads(result.stdout)
@@ -468,8 +474,6 @@ def main():
         parser.error('--fps must be a positive finite number')
     if not args.video.is_file():
         parser.error('video file does not exist')
-    if sys.platform != 'darwin':
-        parser.error('Apple Vision requires macOS')
     frames = measurement_frames(extract_frames(args.video, args.fps))
     exercise = detect_exercise(frames) if args.exercise == 'auto' else args.exercise
     if exercise is None:

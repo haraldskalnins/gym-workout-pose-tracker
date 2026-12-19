@@ -263,7 +263,7 @@ class Handler(BaseHTTPRequestHandler):
                         if not result['live_feedback'] and any(check['fraction'] is not None for check in checks):
                             result['live_feedback'] = ['Recent measured alignment cues are within target.']
                 self.json(dict(result, token=token))
-            except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
                 self.json({'error': f'Camera analysis failed: {error}'}, 500)
             return
         suffix = params.get('suffix', ['.mov'])[0].lower()
@@ -284,7 +284,7 @@ class Handler(BaseHTTPRequestHandler):
                 token = secrets.token_urlsafe(24)
                 Handler.cached_pose = (token, frames, fps)
                 self.json(dict(report(frames, selection, fps), token=token))
-        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
             self.json({'error': f'Video analysis failed: {error}'}, 500)
 
 

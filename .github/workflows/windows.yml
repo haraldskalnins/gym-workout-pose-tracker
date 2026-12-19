@@ -1,0 +1,20 @@
+name: Windows backend
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: python -m pip install -r requirements-portable.txt
+      - run: python portable_pose.py --setup
+      - run: python -m unittest discover -s tests -v
+        env:
+          GYM_PORTABLE_SMOKE: '1'
