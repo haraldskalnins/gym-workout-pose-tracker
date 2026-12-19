@@ -1,0 +1,20 @@
+# Python environments and generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+
+# Local training data and workout artifacts
+.gym-training.json
+skeleton.svg
+dataset/
+*.mov
+*.mp4
+*.m4v
+*.avi
+*.mkv
+*.webm
+gym-*-report.json
+gym-workout.json

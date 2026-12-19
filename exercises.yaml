@@ -1,0 +1,3621 @@
+{
+  "squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "hold_variant": "squat-hold"
+  },
+  "lunge": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "hold_variant": "lunge-hold"
+  },
+  "pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "checks": [
+      {
+        "name": "Straight shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 160,
+        "advice": "Check for hips sagging or rising."
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 155,
+        "advice": "Keep legs straight for standard push-ups."
+      }
+    ],
+    "hold_variant": "pushup-hold"
+  },
+  "curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [
+      {
+        "name": "Upper arms close to torso",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "max": 30,
+        "advice": "Check excessive upper-arm movement during standard curls."
+      }
+    ],
+    "hold_variant": "curl-hold"
+  },
+  "shoulder-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "guidance": [
+      "Check that the arms extend overhead during the press."
+    ],
+    "checks": [
+      {
+        "name": "Upper arms raised overhead at extension",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 150,
+        "phase": "extended",
+        "advice": "Check that arms finish overhead."
+      }
+    ],
+    "either_start": true
+  },
+  "deadlift": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Return to a tall standing position and use a controlled hip hinge."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "romanian-deadlift": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 105,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Limited knee bend",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review limited knee bend.",
+        "min": 140
+      }
+    ],
+    "guidance": [
+      "Keep the weights close and hinge at the hips."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "good-morning": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 105,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Limited knee bend",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review limited knee bend.",
+        "min": 140
+      }
+    ],
+    "guidance": [
+      "Hinge at the hips with a controlled torso."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "glute-bridge": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 125,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Raise hips and lower with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "hold_variant": "glute-bridge-hold"
+  },
+  "hip-thrust": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Finish with hips extended without excessive arching."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "sit-up": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 150,
+    "bent": 95,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Use controlled trunk motion."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "crunch": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 135,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lift shoulders with control; avoid pulling the neck."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "leg-raise": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review straight knees.",
+        "min": 155
+      }
+    ],
+    "guidance": [
+      "Keep the legs controlled throughout the movement."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "reverse-crunch": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 145,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Control the movement of the pelvis."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "hanging-knee-raise": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Avoid swinging between repetitions."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "hamstring-curl": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Bend the knee with controlled movement."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "leg-extension": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Extend the knee and lower with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "leg-press": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 105,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Control the lowering and return."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "step-up": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Step onto the platform with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "mountain-climber": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Keep the shoulders steady while driving the knees."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "high-knee": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Raise the knee with controlled posture."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "lateral-raise": {
+    "joint": "shoulder",
+    "parts": [
+      "Hip",
+      "Shoulder",
+      "Elbow"
+    ],
+    "extended": 80,
+    "bent": 20,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Mostly extended elbows",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "advice": "Review mostly extended elbows.",
+        "min": 145
+      }
+    ],
+    "guidance": [
+      "Raise the arms toward shoulder height."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "front-raise": {
+    "joint": "shoulder",
+    "parts": [
+      "Hip",
+      "Shoulder",
+      "Elbow"
+    ],
+    "extended": 80,
+    "bent": 20,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Mostly extended elbows",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "advice": "Review mostly extended elbows.",
+        "min": 145
+      }
+    ],
+    "guidance": [
+      "Raise the arms in front of the body with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "jumping-jack": {
+    "joint": "shoulder",
+    "parts": [
+      "Hip",
+      "Shoulder",
+      "Elbow"
+    ],
+    "extended": 145,
+    "bent": 25,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Mostly extended elbows",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "advice": "Review mostly extended elbows.",
+        "min": 145
+      }
+    ],
+    "guidance": [
+      "Coordinate arms and legs."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "pull-up": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 80,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Pull upward with control and avoid swinging."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "chin-up": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 80,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Pull upward with control and avoid swinging."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "lat-pulldown": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Control the pull and return."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "bent-over-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady torso while rowing."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "seated-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Avoid excessive torso swinging."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "bench-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 95,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lower and press with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "chest-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 95,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Control the pressing movement."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "triceps-extension": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Keep the upper arms steady."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "triceps-pushdown": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady upper-arm position."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "dip": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Use controlled elbow motion."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "plank": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Ankle"
+    ],
+    "extended": 160,
+    "bent": 140,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "advice": "Review shoulder–hip–ankle alignment.",
+        "min": 155
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review straight knees.",
+        "min": 155
+      }
+    ],
+    "guidance": [
+      "Maintain a straight body line."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "hold": true,
+    "hold_min": 160,
+    "pose": {
+      "body_horizontal": [
+        0.8,
+        1
+      ],
+      "body": [
+        145,
+        180
+      ],
+      "knee": [
+        145,
+        180
+      ],
+      "wrist_height": [
+        -3,
+        -0.15
+      ],
+      "elbow_height": [
+        -2,
+        0.1
+      ]
+    }
+  },
+  "side-plank": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Ankle"
+    ],
+    "extended": 160,
+    "bent": 140,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "advice": "Review shoulder–hip–ankle alignment.",
+        "min": 155
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review straight knees.",
+        "min": 155
+      }
+    ],
+    "guidance": [
+      "Maintain a straight body line."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "hold": true,
+    "hold_min": 160
+  },
+  "wall-sit": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 105,
+    "bent": 75,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Bent knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review bent knees.",
+        "min": 75,
+        "max": 105
+      }
+    ],
+    "guidance": [
+      "Maintain a steady seated position."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "hold": true,
+    "hold_min": 75,
+    "hold_max": 105
+  },
+  "goblet-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "front-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "back-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "sumo-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "jump-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "split-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "reverse-lunge": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "walking-lunge": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "bulgarian-split-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ]
+  },
+  "incline-pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "checks": [
+      {
+        "name": "Straight shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 160,
+        "advice": "Check for hips sagging or rising."
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 155,
+        "advice": "Keep legs straight for standard push-ups."
+      }
+    ]
+  },
+  "decline-pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "checks": [
+      {
+        "name": "Straight shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 160,
+        "advice": "Check for hips sagging or rising."
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 155,
+        "advice": "Keep legs straight for standard push-ups."
+      }
+    ]
+  },
+  "diamond-pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "checks": [
+      {
+        "name": "Straight shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 160,
+        "advice": "Check for hips sagging or rising."
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 155,
+        "advice": "Keep legs straight for standard push-ups."
+      }
+    ]
+  },
+  "hammer-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [
+      {
+        "name": "Upper arms close to torso",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "max": 30,
+        "advice": "Check excessive upper-arm movement during standard curls."
+      }
+    ]
+  },
+  "barbell-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [
+      {
+        "name": "Upper arms close to torso",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "max": 30,
+        "advice": "Check excessive upper-arm movement during standard curls."
+      }
+    ]
+  },
+  "dumbbell-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "guidance": [
+      "Check that the arms extend overhead during the press."
+    ],
+    "checks": [
+      {
+        "name": "Upper arms raised overhead at extension",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 150,
+        "phase": "extended",
+        "advice": "Check that arms finish overhead."
+      }
+    ],
+    "either_start": true
+  },
+  "knee-pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Shoulder–hip–knee alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "advice": "Review shoulder–hip–knee alignment.",
+        "min": 155
+      }
+    ],
+    "guidance": [
+      "Keep a straight line from shoulders to knees."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "box-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "squat"
+  },
+  "pause-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "squat"
+  },
+  "tempo-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "squat"
+  },
+  "zercher-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "squat"
+  },
+  "hack-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "squat"
+  },
+  "smith-machine-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "squat"
+  },
+  "kettlebell-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "squat"
+  },
+  "pistol-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [],
+    "variant_of": "squat"
+  },
+  "assisted-squat": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "guidance": [
+      "Keep your knees aligned with your feet.",
+      "Keep your heels grounded and maintain a braced trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "squat"
+  },
+  "curtsy-lunge": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "lunge"
+  },
+  "lateral-lunge": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "lunge"
+  },
+  "deficit-reverse-lunge": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "lunge"
+  },
+  "dumbbell-lunge": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "lunge"
+  },
+  "barbell-lunge": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "guidance": [
+      "Lower the hips smoothly and return to the starting stance."
+    ],
+    "checks": [
+      {
+        "name": "Hip extension at the standing phase",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 155,
+        "phase": "extended",
+        "advice": "Check the return to an upright standing position."
+      }
+    ],
+    "variant_of": "lunge"
+  },
+  "sumo-deadlift": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Return to a tall standing position and use a controlled hip hinge."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "deadlift"
+  },
+  "trap-bar-deadlift": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Return to a tall standing position and use a controlled hip hinge."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "deadlift"
+  },
+  "kettlebell-deadlift": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Return to a tall standing position and use a controlled hip hinge."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "deadlift"
+  },
+  "rack-pull": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Return to a tall standing position and use a controlled hip hinge."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "deadlift"
+  },
+  "single-leg-romanian-deadlift": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 105,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Limited knee bend",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review limited knee bend.",
+        "min": 140
+      }
+    ],
+    "guidance": [
+      "Keep the weights close and hinge at the hips."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "romanian-deadlift"
+  },
+  "dumbbell-romanian-deadlift": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 105,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Limited knee bend",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review limited knee bend.",
+        "min": 140
+      }
+    ],
+    "guidance": [
+      "Keep the weights close and hinge at the hips."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "romanian-deadlift"
+  },
+  "single-leg-glute-bridge": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 125,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Raise hips and lower with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "glute-bridge"
+  },
+  "weighted-glute-bridge": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 125,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Raise hips and lower with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "glute-bridge"
+  },
+  "single-leg-hip-thrust": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Finish with hips extended without excessive arching."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "hip-thrust"
+  },
+  "barbell-hip-thrust": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 110,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Finish with hips extended without excessive arching."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "hip-thrust"
+  },
+  "wide-pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "checks": [
+      {
+        "name": "Straight shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 160,
+        "advice": "Check for hips sagging or rising."
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 155,
+        "advice": "Keep legs straight for standard push-ups."
+      }
+    ],
+    "variant_of": "pushup"
+  },
+  "close-grip-pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "checks": [
+      {
+        "name": "Straight shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 160,
+        "advice": "Check for hips sagging or rising."
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 155,
+        "advice": "Keep legs straight for standard push-ups."
+      }
+    ],
+    "variant_of": "pushup"
+  },
+  "weighted-pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "checks": [
+      {
+        "name": "Straight shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 160,
+        "advice": "Check for hips sagging or rising."
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 155,
+        "advice": "Keep legs straight for standard push-ups."
+      }
+    ],
+    "variant_of": "pushup"
+  },
+  "wall-pushup": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "checks": [],
+    "variant_of": "pushup",
+    "guidance": []
+  },
+  "concentration-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [],
+    "variant_of": "curl",
+    "guidance": []
+  },
+  "preacher-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [],
+    "variant_of": "curl",
+    "guidance": []
+  },
+  "incline-dumbbell-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [],
+    "variant_of": "curl",
+    "guidance": []
+  },
+  "reverse-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [
+      {
+        "name": "Upper arms close to torso",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "max": 30,
+        "advice": "Check excessive upper-arm movement during standard curls."
+      }
+    ],
+    "variant_of": "curl"
+  },
+  "cable-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [
+      {
+        "name": "Upper arms close to torso",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "max": 30,
+        "advice": "Check excessive upper-arm movement during standard curls."
+      }
+    ],
+    "variant_of": "curl"
+  },
+  "alternating-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [
+      {
+        "name": "Upper arms close to torso",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "max": 30,
+        "advice": "Check excessive upper-arm movement during standard curls."
+      }
+    ],
+    "variant_of": "curl"
+  },
+  "ez-bar-curl": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 150,
+    "bent": 60,
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
+    "checks": [
+      {
+        "name": "Upper arms close to torso",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "max": 30,
+        "advice": "Check excessive upper-arm movement during standard curls."
+      }
+    ],
+    "variant_of": "curl"
+  },
+  "arnold-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "guidance": [
+      "Check that the arms extend overhead during the press."
+    ],
+    "checks": [
+      {
+        "name": "Upper arms raised overhead at extension",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 150,
+        "phase": "extended",
+        "advice": "Check that arms finish overhead."
+      }
+    ],
+    "either_start": true,
+    "variant_of": "shoulder-press"
+  },
+  "seated-dumbbell-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "guidance": [
+      "Check that the arms extend overhead during the press."
+    ],
+    "checks": [
+      {
+        "name": "Upper arms raised overhead at extension",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 150,
+        "phase": "extended",
+        "advice": "Check that arms finish overhead."
+      }
+    ],
+    "either_start": true,
+    "variant_of": "shoulder-press"
+  },
+  "military-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "guidance": [
+      "Check that the arms extend overhead during the press."
+    ],
+    "checks": [
+      {
+        "name": "Upper arms raised overhead at extension",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 150,
+        "phase": "extended",
+        "advice": "Check that arms finish overhead."
+      }
+    ],
+    "either_start": true,
+    "variant_of": "shoulder-press"
+  },
+  "machine-shoulder-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "guidance": [
+      "Check that the arms extend overhead during the press."
+    ],
+    "checks": [
+      {
+        "name": "Upper arms raised overhead at extension",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 150,
+        "phase": "extended",
+        "advice": "Check that arms finish overhead."
+      }
+    ],
+    "either_start": true,
+    "variant_of": "shoulder-press"
+  },
+  "push-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "guidance": [],
+    "checks": [],
+    "either_start": true,
+    "variant_of": "shoulder-press"
+  },
+  "incline-bench-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 95,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lower and press with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bench-press"
+  },
+  "decline-bench-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 95,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lower and press with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bench-press"
+  },
+  "dumbbell-bench-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 95,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lower and press with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bench-press"
+  },
+  "close-grip-bench-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 95,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lower and press with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bench-press"
+  },
+  "floor-press": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 95,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lower and press with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bench-press"
+  },
+  "barbell-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady torso while rowing."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bent-over-row"
+  },
+  "single-arm-dumbbell-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady torso while rowing."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bent-over-row"
+  },
+  "pendlay-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady torso while rowing."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bent-over-row"
+  },
+  "t-bar-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady torso while rowing."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bent-over-row"
+  },
+  "chest-supported-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady torso while rowing."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "bent-over-row"
+  },
+  "cable-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Avoid excessive torso swinging."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "seated-row"
+  },
+  "machine-row": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Avoid excessive torso swinging."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "seated-row"
+  },
+  "wide-grip-pull-up": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 80,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Pull upward with control and avoid swinging."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "pull-up"
+  },
+  "neutral-grip-pull-up": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 80,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Pull upward with control and avoid swinging."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "pull-up"
+  },
+  "assisted-pull-up": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 80,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Pull upward with control and avoid swinging."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "pull-up"
+  },
+  "close-grip-lat-pulldown": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Control the pull and return."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "lat-pulldown"
+  },
+  "single-arm-lat-pulldown": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Control the pull and return."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "lat-pulldown"
+  },
+  "skull-crusher": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Keep the upper arms steady."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "triceps-extension"
+  },
+  "overhead-triceps-extension": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Keep the upper arms steady."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "triceps-extension"
+  },
+  "dumbbell-triceps-extension": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Keep the upper arms steady."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "triceps-extension"
+  },
+  "rope-pushdown": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady upper-arm position."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "triceps-pushdown"
+  },
+  "straight-bar-pushdown": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Maintain a steady upper-arm position."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "triceps-pushdown"
+  },
+  "triceps-kickback": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 85,
+    "either_start": true,
+    "checks": [],
+    "guidance": [],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "triceps-pushdown"
+  },
+  "bench-dip": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Use controlled elbow motion."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "dip"
+  },
+  "assisted-dip": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Use controlled elbow motion."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "dip"
+  },
+  "seated-leg-curl": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Bend the knee with controlled movement."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "hamstring-curl"
+  },
+  "lying-leg-curl": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Bend the knee with controlled movement."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "hamstring-curl"
+  },
+  "standing-leg-curl": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 90,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Bend the knee with controlled movement."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "hamstring-curl"
+  },
+  "single-leg-press": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 105,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Control the lowering and return."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "leg-press"
+  },
+  "single-leg-extension": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Extend the knee and lower with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "leg-extension"
+  },
+  "lying-leg-raise": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review straight knees.",
+        "min": 155
+      }
+    ],
+    "guidance": [
+      "Keep the legs controlled throughout the movement."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "leg-raise"
+  },
+  "hanging-leg-raise": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 100,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review straight knees.",
+        "min": 155
+      }
+    ],
+    "guidance": [
+      "Keep the legs controlled throughout the movement."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "leg-raise"
+  },
+  "cable-crunch": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 135,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lift shoulders with control; avoid pulling the neck."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "crunch"
+  },
+  "stability-ball-crunch": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 155,
+    "bent": 135,
+    "either_start": true,
+    "checks": [],
+    "guidance": [
+      "Lift shoulders with control; avoid pulling the neck."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "crunch"
+  },
+  "high-plank": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Ankle"
+    ],
+    "extended": 160,
+    "bent": 140,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "advice": "Review shoulder–hip–ankle alignment.",
+        "min": 155
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review straight knees.",
+        "min": 155
+      }
+    ],
+    "guidance": [
+      "Maintain a straight body line."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "hold": true,
+    "hold_min": 160,
+    "variant_of": "plank"
+  },
+  "forearm-plank": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Ankle"
+    ],
+    "extended": 160,
+    "bent": 140,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Shoulder–hip–ankle alignment",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "advice": "Review shoulder–hip–ankle alignment.",
+        "min": 155
+      },
+      {
+        "name": "Straight knees",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "advice": "Review straight knees.",
+        "min": 155
+      }
+    ],
+    "guidance": [
+      "Maintain a straight body line."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "hold": true,
+    "hold_min": 160,
+    "variant_of": "plank"
+  },
+  "cable-lateral-raise": {
+    "joint": "shoulder",
+    "parts": [
+      "Hip",
+      "Shoulder",
+      "Elbow"
+    ],
+    "extended": 80,
+    "bent": 20,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Mostly extended elbows",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "advice": "Review mostly extended elbows.",
+        "min": 145
+      }
+    ],
+    "guidance": [
+      "Raise the arms toward shoulder height."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "lateral-raise"
+  },
+  "single-arm-lateral-raise": {
+    "joint": "shoulder",
+    "parts": [
+      "Hip",
+      "Shoulder",
+      "Elbow"
+    ],
+    "extended": 80,
+    "bent": 20,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Mostly extended elbows",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "advice": "Review mostly extended elbows.",
+        "min": 145
+      }
+    ],
+    "guidance": [
+      "Raise the arms toward shoulder height."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "lateral-raise"
+  },
+  "dumbbell-front-raise": {
+    "joint": "shoulder",
+    "parts": [
+      "Hip",
+      "Shoulder",
+      "Elbow"
+    ],
+    "extended": 80,
+    "bent": 20,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Mostly extended elbows",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "advice": "Review mostly extended elbows.",
+        "min": 145
+      }
+    ],
+    "guidance": [
+      "Raise the arms in front of the body with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "front-raise"
+  },
+  "plate-front-raise": {
+    "joint": "shoulder",
+    "parts": [
+      "Hip",
+      "Shoulder",
+      "Elbow"
+    ],
+    "extended": 80,
+    "bent": 20,
+    "either_start": true,
+    "checks": [
+      {
+        "name": "Mostly extended elbows",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "advice": "Review mostly extended elbows.",
+        "min": 145
+      }
+    ],
+    "guidance": [
+      "Raise the arms in front of the body with control."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "variant_of": "front-raise"
+  },
+  "squat-hold": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 120,
+    "bent": 70,
+    "hold": true,
+    "hold_min": 70,
+    "hold_max": 120,
+    "checks": [
+      {
+        "name": "Knee bend in target range",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 70,
+        "max": 120,
+        "advice": "Adjust your squat depth within a comfortable range."
+      }
+    ],
+    "guidance": [
+      "Keep your stance steady and brace your trunk."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "pose": {
+      "knee": [
+        60,
+        130
+      ],
+      "torso_upright": [
+        0.45,
+        1
+      ],
+      "hip_height": [
+        0.2,
+        2.1
+      ],
+      "stance_width": [
+        0,
+        0.65
+      ]
+    },
+    "optional_pose_features": [
+      "stance_width"
+    ]
+  },
+  "lunge-hold": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 120,
+    "bent": 70,
+    "hold": true,
+    "hold_min": 70,
+    "hold_max": 120,
+    "checks": [
+      {
+        "name": "Knee bend in target range",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 70,
+        "max": 120,
+        "advice": "Review your knee bend and stance."
+      }
+    ],
+    "guidance": [
+      "Maintain a steady split stance."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "pose": {
+      "knee": [
+        60,
+        130
+      ],
+      "torso_upright": [
+        0.45,
+        1
+      ],
+      "stance_width": [
+        0.65,
+        2
+      ]
+    }
+  },
+  "glute-bridge-hold": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 180,
+    "bent": 150,
+    "hold": true,
+    "hold_min": 150,
+    "hold_max": 180,
+    "checks": [
+      {
+        "name": "Hip extension",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 150,
+        "max": 180,
+        "advice": "Review hip alignment."
+      }
+    ],
+    "guidance": [
+      "Maintain controlled hip extension."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "pose": {
+      "torso_upright": [
+        -0.8,
+        0.2
+      ],
+      "hip": [
+        145,
+        180
+      ],
+      "knee": [
+        55,
+        125
+      ],
+      "hip_height": [
+        0.2,
+        2
+      ]
+    }
+  },
+  "dead-hang": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 180,
+    "bent": 155,
+    "hold": true,
+    "hold_min": 155,
+    "hold_max": 180,
+    "checks": [
+      {
+        "name": "Extended elbows",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "min": 155,
+        "max": 180,
+        "advice": "Review elbow position."
+      }
+    ],
+    "guidance": [
+      "Maintain a controlled hanging position if using a bar."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "overhead-hold": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 180,
+    "bent": 150,
+    "hold": true,
+    "hold_min": 150,
+    "hold_max": 180,
+    "checks": [
+      {
+        "name": "Raised upper arm",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 150,
+        "max": 180,
+        "advice": "Review arm position overhead."
+      }
+    ],
+    "guidance": [
+      "Keep the overhead position controlled."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "pose": {
+      "torso_upright": [
+        0.7,
+        1
+      ],
+      "shoulder": [
+        155,
+        180
+      ],
+      "elbow": [
+        145,
+        180
+      ],
+      "wrist_height": [
+        0.7,
+        4
+      ]
+    }
+  },
+  "curl-hold": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 110,
+    "bent": 70,
+    "hold": true,
+    "hold_min": 70,
+    "hold_max": 110,
+    "checks": [
+      {
+        "name": "Upper arms near torso",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 0,
+        "max": 35,
+        "advice": "Review upper-arm position."
+      }
+    ],
+    "guidance": [
+      "Maintain a steady arm position."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "pose": {
+      "torso_upright": [
+        0.7,
+        1
+      ],
+      "shoulder": [
+        0,
+        35
+      ],
+      "elbow": [
+        65,
+        115
+      ],
+      "knee": [
+        145,
+        180
+      ]
+    },
+    "optional_pose_features": [
+      "knee"
+    ]
+  },
+  "pushup-hold": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 115,
+    "bent": 65,
+    "hold": true,
+    "hold_min": 65,
+    "hold_max": 115,
+    "checks": [
+      {
+        "name": "Straight body line",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 150,
+        "max": 180,
+        "advice": "Review hip alignment."
+      }
+    ],
+    "guidance": [
+      "Maintain a controlled position."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/",
+    "pose": {
+      "body_horizontal": [
+        0.75,
+        1
+      ],
+      "body": [
+        145,
+        180
+      ],
+      "elbow": [
+        55,
+        115
+      ],
+      "wrist_height": [
+        -3,
+        -0.2
+      ]
+    }
+  },
+  "bird-dog-hold": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 180,
+    "bent": 150,
+    "hold": true,
+    "hold_min": 150,
+    "hold_max": 180,
+    "checks": [
+      {
+        "name": "Bird Dog Hold target angle",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 150,
+        "max": 180,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Keep the raised leg and torso controlled."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "hollow-body-hold": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 175,
+    "bent": 135,
+    "hold": true,
+    "hold_min": 135,
+    "hold_max": 175,
+    "checks": [
+      {
+        "name": "Hollow Body Hold target angle",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 135,
+        "max": 175,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Keep the trunk and legs controlled."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "l-sit": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 115,
+    "bent": 70,
+    "hold": true,
+    "hold_min": 70,
+    "hold_max": 115,
+    "checks": [
+      {
+        "name": "L Sit target angle",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 70,
+        "max": 115,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Keep the legs raised and the position steady."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "single-leg-balance": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 180,
+    "bent": 150,
+    "hold": true,
+    "hold_min": 150,
+    "hold_max": 180,
+    "checks": [
+      {
+        "name": "Single Leg Balance target angle",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 150,
+        "max": 180,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Maintain balance on the supporting leg."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "chair-pose": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 125,
+    "bent": 70,
+    "hold": true,
+    "hold_min": 70,
+    "hold_max": 125,
+    "checks": [
+      {
+        "name": "Chair Pose target angle",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 70,
+        "max": 125,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Maintain a comfortable squat position."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "warrior-pose": {
+    "joint": "knee",
+    "parts": [
+      "Hip",
+      "Knee",
+      "Ankle"
+    ],
+    "extended": 125,
+    "bent": 65,
+    "hold": true,
+    "hold_min": 65,
+    "hold_max": 125,
+    "checks": [
+      {
+        "name": "Warrior Pose target angle",
+        "parts": [
+          "Hip",
+          "Knee",
+          "Ankle"
+        ],
+        "min": 65,
+        "max": 125,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Maintain a steady split stance."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "reverse-plank": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Ankle"
+    ],
+    "extended": 180,
+    "bent": 150,
+    "hold": true,
+    "hold_min": 150,
+    "hold_max": 180,
+    "checks": [
+      {
+        "name": "Reverse Plank target angle",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Ankle"
+        ],
+        "min": 150,
+        "max": 180,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Maintain a straight body line."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "superman-hold": {
+    "joint": "hip",
+    "parts": [
+      "Shoulder",
+      "Hip",
+      "Knee"
+    ],
+    "extended": 180,
+    "bent": 150,
+    "hold": true,
+    "hold_min": 150,
+    "hold_max": 180,
+    "checks": [
+      {
+        "name": "Superman Hold target angle",
+        "parts": [
+          "Shoulder",
+          "Hip",
+          "Knee"
+        ],
+        "min": 150,
+        "max": 180,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Keep movement controlled and avoid excessive extension."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "lateral-raise-hold": {
+    "joint": "shoulder",
+    "parts": [
+      "Hip",
+      "Shoulder",
+      "Elbow"
+    ],
+    "extended": 105,
+    "bent": 75,
+    "hold": true,
+    "hold_min": 75,
+    "hold_max": 105,
+    "checks": [
+      {
+        "name": "Lateral Raise Hold target angle",
+        "parts": [
+          "Hip",
+          "Shoulder",
+          "Elbow"
+        ],
+        "min": 75,
+        "max": 105,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Hold the arms around shoulder height."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  },
+  "bench-press-hold": {
+    "joint": "elbow",
+    "parts": [
+      "Shoulder",
+      "Elbow",
+      "Wrist"
+    ],
+    "extended": 110,
+    "bent": 70,
+    "hold": true,
+    "hold_min": 70,
+    "hold_max": 110,
+    "checks": [
+      {
+        "name": "Bench Press Hold target angle",
+        "parts": [
+          "Shoulder",
+          "Elbow",
+          "Wrist"
+        ],
+        "min": 70,
+        "max": 110,
+        "advice": "Review the position and keep it steady."
+      }
+    ],
+    "guidance": [
+      "Maintain a controlled position."
+    ],
+    "source": "https://www.acefitness.org/resources/everyone/exercise-library/"
+  }
+}
